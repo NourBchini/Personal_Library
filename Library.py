@@ -37,7 +37,7 @@ print ("Lookup Hashtable:", Look_up_hashtable)
 #FUNCTION TO LOOKUP FOR BOOKS BY AUTHOR OR NAME:
 
 def lookup_book (input_title:str, input_author:str, Look_up_hashtable:dict, stop:str = "done") -> tuple:
-    
+    matches = []
     while True:
         choice = input(f"Are you looking for a book by title or author? (Enter 'title' or 'author') or type {stop} to exit: ").strip().lower()
         if choice.lower() == stop.lower():
@@ -52,7 +52,9 @@ def lookup_book (input_title:str, input_author:str, Look_up_hashtable:dict, stop
 
             for title, author in Look_up_hashtable.items():
                 if title.lower().strip() == input_title:
-                    return (title, author) 
+                    #returning a list of all matches 
+                    matches.append(input_title)
+                    return (matches) 
             print("book not found")
 
         
@@ -64,7 +66,9 @@ def lookup_book (input_title:str, input_author:str, Look_up_hashtable:dict, stop
 
             for title, author in Look_up_hashtable.items():
                 if author.lower().strip() == input_author:
-                    return (title, author)
+                    #returning a list of all matches 
+                    matches.append(input_author)
+                    return (matches) 
             print("book not found")
             
 
@@ -103,10 +107,42 @@ def collect_read_books_until_done (stop_word:str = "done") -> list[str]:
 
     return read_books
 
-Read_books = collect_books_until_done()
-Readbooks_htable = dict(Read_books)
+Read_books = collect_read_books_until_done()
+Readbooks_table = dict(Read_books)
+
+
+
 
 print ("Read Books:", Read_books)
+
+def book_progress (current_books: list, book_total_pages_number: int, chapter: int, curr_page_number, current_book_title: str,
+                current_book_author: str) -> float:
+    current_books = dict()
+
+   #USER INPUT
+    current_book_title = input ("Enter the title of the book you are currently reading:")
+    current_book_author = input ("Enter the author of the book you are currently reading:")
+    book_total_pages_number = int(input("Enter total number of pages in the book you are currenctly reading:"))
+    chapter = int(input("What chapter are you in?"))
+    curr_page_number = int(input("What page number you are currently in?"))
+
+
+   #DATA FOR THE BOOKS
+    current_books[current_book_title] = {
+          "Author" : current_book_author,
+          "Total book pages": book_total_pages_number,
+          "Chapter": chapter,
+          "Page Number": curr_page_number,   
+          "reflection": {}  
+    }
+
+    #CALCULATE THE PERCENTAGE OF THE BOOK ALREADY DONE:
+    percentage = (curr_page_number / book_total_pages_number) * 100
+    return percentage
+
+
+
+
 
 
 
